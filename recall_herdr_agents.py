@@ -12,10 +12,48 @@ names is a later phase, after the captain has seen the pills.
 """
 
 import json
+import os
+import shutil
 import subprocess
+import sys
 import time
 
-HERDR = "herdr"  # on PATH (/opt/homebrew/bin/herdr)
+# Talon's PATH is minimal (often lacks Homebrew / nix / ~/.local/bin), so a bare
+# "herdr" fails on both macOS and Linux/Omarchy. Resolve once, env-overridable.
+_HERDR_FALLBACKS = (
+    "/opt/homebrew/bin/herdr",
+    "/usr/local/bin/herdr",
+    "~/.local/bin/herdr",
+    "~/.cargo/bin/herdr",
+    "~/.nix-profile/bin/herdr",
+    "/run/current-system/sw/bin/herdr",
+)
+
+
+def resolve_herdr():
+    """Path to the herdr binary: $HERDR_BIN, PATH, then known install dirs."""
+    override = os.environ.get("HERDR_BIN")
+    if override:
+        return override
+    found = shutil.which("herdr")
+    if found:
+        return found
+    for cand in _HERDR_FALLBACKS:
+        cand = os.path.expanduser(cand)
+        if os.path.isfile(cand) and os.access(cand, os.X_OK):
+            return cand
+    return "herdr"
+
+
+def raise_host_terminal(app_name):
+    """Bring the herdr host terminal forward. macOS only: Linux has no `open -a`
+    (window raising there is the compositor's job), so this is a no-op."""
+    if sys.platform != "darwin":
+        return
+    subprocess.run(["open", "-a", app_name], check=False, timeout=5)
+
+
+HERDR = resolve_herdr()
 _CACHE_TTL = 10.0  # seconds between live refreshes at most
 
 _cache = {"at": 0.0, "tabs": []}

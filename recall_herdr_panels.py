@@ -21,7 +21,7 @@ from talon import Module
 
 mod = Module()
 
-HERDR = "herdr"  # on PATH (/opt/homebrew/bin/herdr)
+from .recall_herdr_agents import HERDR, raise_host_terminal  # portable herdr path
 HERDR_HOST_APP = "WezTerm"  # the macOS app that hosts the herdr workspace
 _SNAPSHOT_TIMEOUT = 5  # seconds, matching herdr_focus.py
 _MAP_TTL = 60.0  # seconds a panel map stays armed for the pill draw
@@ -174,7 +174,7 @@ def _focus_live_pane(panel_map):
     host = panel_map.get("host")
     try:
         if host:
-            subprocess.run(["ssh", host, HERDR, "agent", "focus", focus_arg],
+            subprocess.run(["ssh", host, "herdr", "agent", "focus", focus_arg],
                            check=False, timeout=_SNAPSHOT_TIMEOUT)
         else:
             subprocess.run([HERDR, "agent", "focus", focus_arg],
@@ -183,7 +183,7 @@ def _focus_live_pane(panel_map):
         print(f"[recall_herdr_panels] focus failed: {e}")
         return
     try:
-        subprocess.run(["open", "-a", HERDR_HOST_APP], check=False, timeout=_SNAPSHOT_TIMEOUT)
+        raise_host_terminal(HERDR_HOST_APP)
     except Exception as e:
         print(f"[recall_herdr_panels] foreground failed: {e}")
 
