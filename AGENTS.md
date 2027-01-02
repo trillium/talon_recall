@@ -9,7 +9,8 @@ This file is the project's committed home for project-intrinsic agent knowledge:
 This repo is a standalone mirror of `~/.talon/user/trillium_talon/plugin/recall/`.
 The mirror drifts: run `.scripts/sync_from_active.sh --dry-run` first when the
 brief references files that do not exist here. Never edit `~/.talon` directly.
-`saved_windows.json` is live personal data and is never synced.
+`saved_windows.json` is live personal data: never synced, gitignored, never
+committed. `saved_windows.example.json` is the public sample of its format.
 
 ## Tests
 

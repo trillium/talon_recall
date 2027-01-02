@@ -19,7 +19,7 @@
 #   recall_combine_mode.talon, recall_overlay_keys.talon,
 #   forbidden_recall_names.talon-list
 #
-# NOTE: saved_windows.json (live personal data) is NEVER synced.
+# NOTE: saved_windows.json (live personal data) is NEVER synced or committed.
 #
 # Community dependencies synced (exact copies preserving directory structure):
 #   core/user_settings.py
@@ -46,7 +46,7 @@
 #     sleep_mode_wakeup}.talon (custom versions with disabled lines)
 #   core/app_switcher/app_switcher.py (sanitized — no OBS imports)
 #   core/windows_and_tabs/window_management.talon (subset — focus/window only)
-#   README.md, saved_windows.json
+#   README.md
 #   core/vocabulary/vocabulary.talon-list (sanitized default, not personal)
 #
 # Sanitized files (from .scripts/, always overwritten):

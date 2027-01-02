@@ -16,7 +16,7 @@ Give a specific window a specific name — for example, I use "mary" for my mass
 <tr>
 <td width="33%"><strong>recall assign</strong> — border + name label<br><img src="images/recall_assign.png" alt="recall assign"></td>
 <td width="33%"><strong>recall list</strong> — labels on all windows<br><img src="images/recall_list.png" alt="recall list"></td>
-<td width="33%"><strong>recall help</strong> — full dashboard<br><img src="images/recall_help.png" alt="recall help"></td>
+<td width="33%"><strong>recall help</strong> — the main commands<br><img src="images/recall_help.png" alt="recall help"></td>
 </tr>
 </table>
 
@@ -44,6 +44,16 @@ git clone https://github.com/trillium/talon_recall "%APPDATA%\Talon\user\recall"
 ```
 
 Talon will automatically load the package.
+
+### Updating an older clone
+
+Older versions of this repo tracked `saved_windows.json`, the file that holds your saved windows. If you cloned one, quit Talon and move your list aside for the update. Otherwise `git pull` stops with an error, or deletes the file if you never changed it.
+
+```bash
+mv saved_windows.json my_windows.json
+git pull
+mv my_windows.json saved_windows.json
+```
 
 ## Getting started
 
@@ -185,16 +195,16 @@ Forgetting a window moves it to an archive rather than deleting it permanently:
 | Command | What it does |
 |---------|-------------|
 | `"recall list"` | Flash name labels on all windows (5s) |
-| `"recall help"` | Full-screen help panel with all windows, metadata, and commands |
+| `"recall status"` | Full-screen panel with every saved window and its details |
+| `"recall help"` | Full-screen list of the main commands |
 | `"recall close"` | Dismiss any overlay (also Esc key) |
 
-The **help panel** shows each saved window with:
+The **status panel** shows each saved window with:
 - Status indicator (green = running, red = closed)
 - Name and aliases
 - App name
 - Assigned command (in accent color)
 - Terminal path or full execution command (`cd /path && command`)
-- Complete command reference
 
 ## Terminal path tracking
 
@@ -223,7 +233,9 @@ Some words can't be used as window names because they conflict with commands. Ed
 
 ## How it works
 
-Recall saves window references (ID, app name, title, terminal path, aliases, default command) to `saved_windows.json` in the package directory. When you say a window's name, it finds the window by ID, focuses it, and updates the terminal path if applicable.
+Recall saves window references (ID, app name, title, terminal path, aliases, default command) to `saved_windows.json` in the package directory. It creates that file the first time you save a window. Git ignores it, because it holds your own window titles and folder paths; [`saved_windows.example.json`](saved_windows.example.json) shows the format.
+
+When you say a window's name, it finds the window by ID, focuses it, and updates the terminal path if applicable.
 
 For terminals, Recall detects the working directory by parsing the window title (e.g., `user@host: /path`). A real-time title listener captures path changes as they happen, so the saved path stays accurate even when programs overwrite the terminal title.
 

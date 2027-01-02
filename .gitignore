@@ -1,3 +1,5 @@
 __pycache__/
 *.pyc
 .pytest_cache/
+# The user's own window titles and folder paths; saved_windows.example.json is the public sample.
+/saved_windows.json
