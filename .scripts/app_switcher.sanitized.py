@@ -211,10 +211,10 @@ elif app.platform == "linux":
                                             " ".join(exec_key.split()[1:]),
                                         )
                                     )
-                        except Exception:
+                        except Exception as e:
+                            # The file is named after its app, so its name stays out of the log.
                             print(
-                                "linux get_apps(): skipped parsing application file ",
-                                entry.name,
+                                f"linux get_apps(): skipped parsing an application file ({type(e).__name__})"
                             )
         return items
 
@@ -324,9 +324,8 @@ class Actions:
         # can be a bit fuzzier
         if name.lower() not in running_application_dict:
             if len(name) < 3:
-                raise RuntimeError(
-                    f'Skipped getting app: "{name}" has less than 3 chars.'
-                )
+                # Talon writes an action's error to its log, so no app name or spoken text goes in it.
+                raise RuntimeError("Skipped getting app: its name has less than 3 chars.")
             for running_name, full_application_name in ctx.lists[
                 "self.running"
             ].items():
@@ -341,7 +340,7 @@ class Actions:
                 and os.path.basename(application.exe).lower() == name
             ):
                 return application
-        raise RuntimeError(f'App not running: "{name}"')
+        raise RuntimeError("App not running")
 
     def switcher_focus(name: str):
         """Focus a new application by name"""
@@ -357,7 +356,8 @@ class Actions:
         t1 = time.perf_counter()
         while ui.active_app() != app:
             if time.perf_counter() - t1 > 1:
-                raise RuntimeError(f"Can't focus app: {app.name}")
+                # Talon writes an action's error to its log, so no app name goes in it.
+                raise RuntimeError(f"Can't focus app with pid {app.pid}")
             actions.sleep(0.1)
 
     def switcher_focus_last():
@@ -369,7 +369,8 @@ class Actions:
         t1 = time.perf_counter()
         while ui.active_window() != window:
             if time.perf_counter() - t1 > 1:
-                raise RuntimeError(f"Can't focus window: {window.title}")
+                # Talon writes an action's error to its log, so no title goes in it.
+                raise RuntimeError(f"Can't focus window {window.id}")
             actions.sleep(0.1)
 
     def switcher_launch(path: str):

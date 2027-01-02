@@ -183,6 +183,9 @@ class FakeApp:
             time.sleep(self._latency)
         return list(self._windows)
 
+    def focus(self):
+        pass
+
 
 class FakeWindow:
     def __init__(self, wid, title="win", rect=None):
@@ -191,6 +194,11 @@ class FakeWindow:
         self.rect = rect if rect is not None else FakeRect(0, 0, 800, 600)
         self.app = None
         self.focused = False
+
+    def __repr__(self):
+        # Talon's own text form of a window holds its title and app name too.
+        app = self.app.name if self.app else None
+        return f"Window(app={app!r}, title={self.title!r}, id={self.id})"
 
     def focus(self):
         self.focused = True
@@ -216,6 +224,9 @@ class FakeUI:
 
     def active_window(self):
         return self._active
+
+    def active_app(self):
+        return self._active.app if self._active else None
 
     def main_screen(self):
         return self._screen
@@ -282,9 +293,15 @@ def _install_fake_talon(counters, ui):
     talon.Context = FakeContext
     talon.actions = FakeActions()
     talon.cron = cron
-    ui.Window = FakeWindow  # `-> ui.Window` annotations resolve at def time
+    # `-> ui.Window` and `-> ui.App` annotations resolve at def time
+    ui.Window = FakeWindow
+    ui.App = FakeApp
     talon.ui = ui
-    talon.app = types.SimpleNamespace(platform="mac")
+    talon.app = types.SimpleNamespace(platform="mac", register=lambda *a: None)
+    talon.fs = types.SimpleNamespace()
+    talon.imgui = types.SimpleNamespace(
+        open=lambda **k: lambda fn: fn, GUI=object
+    )
     talon.registry = types.SimpleNamespace(lists={})
     talon.scope = types.SimpleNamespace(get=lambda *a, **k: set())
     talon.settings = types.SimpleNamespace(get=lambda *a, **k: None)

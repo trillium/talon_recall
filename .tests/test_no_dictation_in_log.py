@@ -34,11 +34,6 @@ def voice(env, monkeypatch, tmp_path):  # noqa: F811
     monkeypatch.setitem(sys.modules, "talon.grammar", grammar)
     monkeypatch.setattr(talon, "grammar", grammar, raising=False)
     monkeypatch.setattr(
-        talon, "imgui",
-        types.SimpleNamespace(open=lambda **k: lambda fn: fn, GUI=object),
-        raising=False,
-    )
-    monkeypatch.setattr(
         talon.Context, "capture", lambda self, *a, **k: lambda fn: fn, raising=False
     )
 
