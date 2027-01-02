@@ -112,7 +112,7 @@ class Actions:
         if app_name == "Code" and path:
             import subprocess
             if not os.path.isdir(path):
-                print(f"[recall] restore: VS Code path no longer exists: {path}")
+                print(f"[recall] restore: VS Code folder of window {info.get('id')} no longer exists")
                 actions.user.recall_window(name)
                 return
 
@@ -130,7 +130,7 @@ class Actions:
             return
         else:
             if not os.path.isdir(path):
-                print(f"[recall] restore: path no longer exists: {path}")
+                print(f"[recall] restore: folder of window {info.get('id')} no longer exists")
                 actions.user.recall_window(name)
                 return
 
