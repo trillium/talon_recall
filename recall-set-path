@@ -10,8 +10,9 @@ import json
 import os
 import sys
 
-SAVED_WINDOWS = os.path.expanduser(
-    "~/.talon/user/trillium_talon/plugin/recall/saved_windows.json"
+# realpath, so a symlink to this script on the PATH still finds the package.
+SAVED_WINDOWS = os.path.join(
+    os.path.dirname(os.path.realpath(__file__)), "saved_windows.json"
 )
 
 
