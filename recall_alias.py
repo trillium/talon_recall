@@ -99,14 +99,10 @@ class Actions:
 
     def recall_pending_finish(spoken: str):
         """Complete whichever two-step command is pending"""
-        print(f"[recall] pending_finish: raw spoken={spoken!r}, type={type(spoken).__name__}")
-
         # Normalize: <user.raw_prose> gives a Phrase/list, not a str
         if not isinstance(spoken, str):
             spoken = " ".join(str(w) for w in spoken)
         spoken = spoken.strip()
-
-        print(f"[recall] pending_finish: normalized spoken={spoken!r}")
 
         mode = recall_state._pending_mode
         name = recall_state._pending_name
@@ -118,7 +114,6 @@ class Actions:
             print(f"[recall] pending_finish: ABORT — empty mode/name/spoken")
             return
 
-        print(f"[recall] pending_finish: dispatching mode={mode!r} name={name!r} spoken={spoken!r}")
         if mode == "combine":
             actions.user.recall_combine(name, spoken)
         elif mode == "rename":
@@ -145,7 +140,7 @@ class Actions:
                 break
 
         if canonical is None:
-            print(f'[recall] promote: "{spoken_name}" is not a known alias')
+            print("[recall] promote: not a known alias")
             return
 
         info = saved_windows[canonical]
@@ -185,7 +180,6 @@ class Actions:
 
     def add_recall_alias(name: str, alias: str):
         """Add an alias spoken form for a saved window"""
-        print(f"[recall] add_alias: name={name!r}, alias={alias!r}")
         if is_forbidden(alias):
             print(f"[recall] add_alias: ABORT — forbidden")
             recall_overlay.flash(f'"{alias}" is a reserved word')

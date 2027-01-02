@@ -20,15 +20,6 @@ Give a specific window a specific name — for example, I use "mary" for my mass
 </tr>
 </table>
 
-## Branches
-
-| Branch | Who it's for | What's included |
-|--------|-------------|-----------------|
-| **`main`** | Talon users with [talonhub/community](https://github.com/talonhub/community) already installed | Just the recall plugin — relies on community for dictation, keys, formatting, etc. |
-| **`standalone`** | New to Talon Voice, no existing setup | Everything bundled — recall plus all the community dependencies needed to get started from scratch |
-
-If you already use Talon, use `main`. If you're new to Talon and want to try voice control with minimal setup, use `standalone`.
-
 ## Table of contents
 
 - [Installation](#installation)
@@ -40,7 +31,7 @@ If you already use Talon, use `main`. If you're new to Talon and want to try voi
 
 ## Installation
 
-Recall requires [Talon](https://talonvoice.com) with [talonhub/community](https://github.com/talonhub/community). If you don't have those yet, see the [Talon installation guide](https://talon.wiki/Resource%20Hub/Talon%20Installation/installation_guide/) or use the `standalone` branch which bundles everything.
+Recall requires [Talon](https://talonvoice.com) with [talonhub/community](https://github.com/talonhub/community). If you're new to Talon, follow the [Talon installation guide](https://talon.wiki/Resource%20Hub/Talon%20Installation/installation_guide/) first. It covers installing both.
 
 Clone this repo into your Talon user directory:
 
